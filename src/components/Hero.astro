@@ -1,0 +1,222 @@
+---
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero-grid">
+    <!-- Copy -->
+    <div class="hero-copy">
+      <img
+        src="/derrete-logo-b-transparente.png"
+        alt="Derrete — Sorveteria Artesanal"
+        width="220"
+        height="220"
+        class="hero-logo"
+        data-reveal
+      />
+
+      <p class="eyebrow" data-reveal>Sorveteria artesanal · marca conceito</p>
+
+      <h1 id="hero-title" class="display display-hero hero-title" data-reveal="1">
+        Sorvete que cai<br />
+        <span class="accent">em redemoinho</span><br />
+        e derrete devagar
+      </h1>
+
+      <p class="lead hero-lead" data-reveal="2">
+        A Derrete é uma sorveteria conceito: casquinha crocante, soft-serve de menta,
+        calda de morango e granulado colorido. Role a página e acompanhe o sorvete
+        da casquinha ao copo de sundae — tudo em 3D, nesta página.
+      </p>
+
+      <div class="hero-actions" data-reveal="3">
+        <a href="#cardapio" class="btn">Ver o cardápio</a>
+        <a href="#monte-o-seu" class="btn btn--outline">Monte o seu</a>
+      </div>
+
+      <dl class="hero-stats" data-reveal="3">
+        <div class="stat">
+          <dt class="stat-value">6</dt>
+          <dd class="stat-label">sabores no cardápio</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value">3</dt>
+          <dd class="stat-label">paradas no passeio</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value">1</dt>
+          <dd class="stat-label">redemoinho de menta</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Empty half — the fixed 3D canvas shows through here -->
+    <div class="hero-space" aria-hidden="true"></div>
+  </div>
+
+  <p class="stage-hint subtle" aria-hidden="true">arraste para girar o sorvete · role para o passeio</p>
+</section>
+
+<script>
+  import('../scripts/three-scene');
+</script>
+
+<style>
+  /* The section lets pointer events through to the fixed canvas,
+     except on the copy itself. */
+  .hero {
+    position: relative;
+    min-height: min(100svh, 900px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(5.5rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-copy {
+    pointer-events: auto;
+  }
+
+  .hero-logo {
+    width: clamp(140px, 18vw, 220px);
+    height: auto;
+    margin-bottom: var(--s4);
+    filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.45));
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-title {
+    margin-block: var(--s5) var(--s5);
+    max-width: 14ch;
+  }
+
+  .hero-title .accent {
+    color: var(--color-accent);
+  }
+
+  .hero-lead {
+    max-width: 44ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s6);
+  }
+
+  /* ===== Stats ===== */
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s8);
+    margin-top: var(--s9);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-accent);
+    margin-bottom: var(--s1);
+  }
+
+  .stat-label {
+    font-size: var(--fs-xs);
+    color: var(--color-fg-muted);
+    max-width: 16ch;
+  }
+
+  .stage-hint {
+    position: absolute;
+    bottom: var(--s4);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s7);
+    }
+
+    .hero {
+      min-height: auto;
+      padding-top: var(--s8);
+      padding-bottom: var(--s8);
+    }
+
+    .hero-space {
+      /* Reserve vertical room so the 3D cone is visible below the copy */
+      min-height: 72vw;
+    }
+
+    /* Scrim behind the copy: the 3D cone sits behind this text on phones,
+       so the top of the hero fades from solid pine to transparent. */
+    .hero-copy {
+      background: linear-gradient(
+        to bottom,
+        rgba(14, 27, 27, 0.94) 0%,
+        rgba(14, 27, 27, 0.82) 70%,
+        rgba(14, 27, 27, 0) 100%
+      );
+      margin-inline: calc(var(--gutter) * -1);
+      padding: var(--s5) var(--gutter) var(--s7);
+      border-radius: 0 0 16px 16px;
+    }
+
+    .hero-title {
+      max-width: 18ch;
+    }
+
+    .hero-stats {
+      gap: var(--s6);
+      margin-top: var(--s7);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-space {
+      min-height: 68vw;
+    }
+
+    .stage-hint {
+      font-size: 0.6875rem;
+      bottom: var(--s2);
+    }
+
+    .hero-actions .btn {
+      flex: 1 1 auto;
+      min-width: 140px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s4);
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+    }
+
+    .stat-label {
+      font-size: 0.6875rem;
+      line-height: 1.3;
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const { title, description, image = '/derrete-logo-b.png' } = Astro.props;
+const siteURL = import.meta.env.SITE || 'https://derrete-conceito.vercel.app';
+const pageURL = new URL(Astro.url.pathname, siteURL).href;
+const imageURL = new URL(image, siteURL).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="canonical" href={pageURL} />
+    <link rel="icon" type="image/png" href="/derrete-logo-b-transparente.png" />
+    <meta name="theme-color" content="#0e1b1b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:locale" content="pt_BR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/anton-400.woff2" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/instrument-sans-variable.woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+    <slot />
+
+    <script>
+      // Entrance orchestration — one moment, then done.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduce) {
+        document.documentElement.classList.add('will-animate');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const targets = [
+          { selector: '[data-reveal]', delay: 0 },
+          { selector: '[data-reveal="1"]', delay: 90 },
+          { selector: '[data-reveal="2"]', delay: 180 },
+          { selector: '[data-reveal="3"]', delay: 270 },
+        ];
+
+        targets.forEach(({ selector, delay }) => {
+          document.querySelectorAll(selector).forEach((el) => {
+            const node = el as HTMLElement;
+            node.style.animationDelay = `${delay}ms`;
+            node.classList.add('reveal');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip {
+    position: absolute;
+    top: -100%;
+    left: var(--s4);
+    z-index: 200;
+    padding: var(--s3) var(--s5);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    background: var(--color-accent);
+    color: var(--pine);
+    border-radius: 3px;
+    transition: top var(--dur-fast) var(--ease-out);
+  }
+
+  .skip:focus {
+    top: var(--s4);
+  }
+
+  /* Entrance — one orchestrated sequence */
+  .will-animate [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .will-animate .reveal {
+    animation: reveal-in var(--dur-entrance) var(--ease-out) forwards;
+  }
+
+  @keyframes reveal-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .will-animate [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

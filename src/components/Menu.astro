@@ -1,0 +1,196 @@
+---
+const cone = [
+  {
+    name: 'Menta Derrete',
+    desc: 'Soft-serve de menta, calda de morango e granulado colorido. O da logo.',
+    price: 'R$ 12,00',
+  },
+  {
+    name: 'Morango do Sítio',
+    desc: 'Soft-serve de morango com calda da casa e granulado branco.',
+    price: 'R$ 12,00',
+  },
+  {
+    name: 'Chocolate Belga',
+    desc: 'Soft-serve de chocolate, calda de chocolate e raspas por cima.',
+    price: 'R$ 13,00',
+  },
+  {
+    name: 'Creme de Baunilha',
+    desc: 'O clássico: baunilha, calda de caramelo e amendoim torrado.',
+    price: 'R$ 11,00',
+  },
+];
+
+const sundae = [
+  {
+    name: 'Sundae Derrete',
+    desc: 'Três bolas — menta, morango e baunilha — calda de morango, granulado e cereja.',
+    price: 'R$ 18,00',
+  },
+  {
+    name: 'Sundae Chocolate',
+    desc: 'Três bolas de chocolate, calda quente e granulado de chocolate.',
+    price: 'R$ 18,00',
+  },
+  {
+    name: 'Sundae Frutas Vermelhas',
+    desc: 'Baunilha e morango com calda de frutas vermelhas e hortelã.',
+    price: 'R$ 19,00',
+  },
+];
+
+const shakes = [
+  {
+    name: 'Milkshake Menta',
+    desc: 'Sorvete de menta batido com leite gelado, chantilly e canudo listrado.',
+    price: 'R$ 16,00',
+  },
+  {
+    name: 'Milkshake Morango',
+    desc: 'Morango, leite e uma bola extra por cima. O rosa mais fotografado.',
+    price: 'R$ 16,00',
+  },
+  {
+    name: 'Milkshake Chocolate Crocante',
+    desc: 'Chocolate com pedaços de casquinha crocante por dentro.',
+    price: 'R$ 17,00',
+  },
+];
+
+const takeaway = [
+  { name: 'Pote 500ml — Menta', desc: 'Para levar e comer em casa, direto do freezer.', price: 'R$ 24,00' },
+  { name: 'Pote 500ml — Morango', desc: 'Para levar e comer em casa, direto do freezer.', price: 'R$ 24,00' },
+  { name: 'Kit casquinha — 4 unidades', desc: 'Quatro casquinhas crocantes para montar em casa.', price: 'R$ 20,00' },
+];
+---
+
+<section id="cardapio" class="section section--solid" aria-labelledby="cardapio-title">
+  <div class="shell split">
+    <!-- Sticky editorial column -->
+    <div class="sticky-col">
+      <p class="eyebrow">Cardápio conceito</p>
+      <h2 id="cardapio-title" class="display display-section menu-title">Cardápio</h2>
+      <p class="lead">
+        Sabores e preços fazem parte do desenho da marca — a Derrete é um projeto
+        conceito, não existe balcão (ainda).
+      </p>
+
+      <div class="menu-note">
+        <p class="menu-note-line">Casquinha assada na hora</p>
+        <p class="menu-note-line">Calda de morango feita na casa</p>
+        <p class="menu-note-line">Granulado colorido em todos</p>
+      </div>
+    </div>
+
+    <!-- Menu lists -->
+    <div class="menu-content">
+      <div class="menu-group">
+        <h3 class="menu-group-title">Na casquinha</h3>
+        <ul class="menu-list">
+          {cone.map((item) => (
+            <li class="menu-item">
+              <span class="menu-name">{item.name}</span>
+              <span class="menu-price">{item.price}</span>
+              <span class="menu-desc">{item.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="menu-group">
+        <h3 class="menu-group-title">No pote — sundae</h3>
+        <ul class="menu-list">
+          {sundae.map((item) => (
+            <li class="menu-item">
+              <span class="menu-name">{item.name}</span>
+              <span class="menu-price">{item.price}</span>
+              <span class="menu-desc">{item.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="menu-group">
+        <h3 class="menu-group-title">Milkshakes</h3>
+        <ul class="menu-list">
+          {shakes.map((item) => (
+            <li class="menu-item">
+              <span class="menu-name">{item.name}</span>
+              <span class="menu-price">{item.price}</span>
+              <span class="menu-desc">{item.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="menu-group">
+        <h3 class="menu-group-title">Para levar</h3>
+        <ul class="menu-list">
+          {takeaway.map((item) => (
+            <li class="menu-item">
+              <span class="menu-name">{item.name}</span>
+              <span class="menu-price">{item.price}</span>
+              <span class="menu-desc">{item.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Solid background — the 3D canvas hides behind this section. */
+  .section--solid {
+    background: var(--color-bg-deep);
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .menu-title {
+    margin-block: var(--s4) var(--s5);
+  }
+
+  .menu-note {
+    margin-top: var(--s6);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .menu-note-line {
+    position: relative;
+    padding-left: var(--s5);
+    font-size: var(--fs-sm);
+    color: var(--color-fg-muted);
+  }
+
+  .menu-note-line::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 10px;
+    height: 2px;
+    background: var(--color-accent-2);
+  }
+
+  .menu-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s8);
+  }
+
+  .menu-group-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    padding-bottom: var(--s3);
+    border-bottom: 2px solid var(--color-accent);
+    margin-bottom: var(--s2);
+  }
+</style>

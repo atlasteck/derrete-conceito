@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Journey from '../components/Journey.astro';
+import Menu from '../components/Menu.astro';
+import Builder from '../components/Builder.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Derrete — Sorveteria Artesanal em 3D"
+  description="Derrete é uma sorveteria conceito: casquinha crocante, soft-serve de menta, calda de morango e granulado. Role a página e acompanhe o sorvete da casquinha ao copo de sundae em 3D."
+>
+  <Header />
+
+  <!-- Fixed 3D layer — one continuous scene, driven by scroll.
+       Sits behind the hero and the journey; solid sections cover it. -->
+  <div class="stage-fixed" id="derrete-stage">
+    <canvas
+      id="derrete-scene"
+      aria-label="Sorvete soft-serve de menta na casquinha, na taça e no copo de sundae em três dimensões"
+      role="img"></canvas>
+
+    <!-- Shown only if WebGL is unavailable -->
+    <div id="derrete-fallback" class="stage-fallback" hidden>
+      <img
+        src="/derrete-logo-b-transparente.png"
+        alt="Derrete — Sorveteria Artesanal"
+        width="240"
+        height="240"
+      />
+      <p class="muted">Seu navegador não suporta 3D — o sorvete continua igual.</p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <Hero />
+    <Journey />
+    <Menu />
+    <Builder />
+  </main>
+
+  <Footer />
+</Base>
+
+<style is:global>
+  .stage-fixed {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .stage-fixed canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    /* Vertical touch scrolls the page; horizontal drag rotates the model. */
+    touch-action: pan-y;
+  }
+
+  .stage-fixed canvas:active {
+    cursor: grabbing;
+  }
+
+  .stage-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s5);
+    text-align: center;
+    padding: var(--s6);
+  }
+
+  .stage-fallback img {
+    width: min(240px, 60vw);
+    height: auto;
+    filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.45));
+  }
+</style>

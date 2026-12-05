@@ -1,0 +1,116 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img
+          src="/derrete-logo-b-transparente.png"
+          alt=""
+          width="72"
+          height="72"
+          class="footer-mark"
+        />
+        <p class="footer-tag display">Derrete</p>
+        <p class="muted footer-copy">
+          Sorveteria artesanal em 3D — do redemoinho na casquinha ao copo de sundae.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3 class="footer-title">O passeio</h3>
+          <a href="#passeio">A casquinha</a>
+          <a href="#passeio">A taça</a>
+          <a href="#passeio">O copo de sundae</a>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-title">A marca</h3>
+          <a href="#cardapio">Cardápio conceito</a>
+          <a href="#monte-o-seu">Monte o seu</a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule" />
+
+    <div class="footer-bottom">
+      <p class="subtle footer-fine">
+        © {year} Derrete · Projeto conceito — marca, sabores e preços são fictícios.
+      </p>
+      <p class="subtle footer-fine">Site construído com Astro e Three.js</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s8);
+    justify-content: space-between;
+    padding-bottom: var(--s7);
+  }
+
+  .footer-brand {
+    max-width: 34ch;
+  }
+
+  .footer-mark {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-bottom: var(--s4);
+  }
+
+  .footer-tag {
+    font-size: 2rem;
+    margin-bottom: var(--s2);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: var(--s9);
+    flex-wrap: wrap;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .footer-title {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    margin-bottom: var(--s1);
+  }
+
+  .footer-col a {
+    font-size: var(--fs-sm);
+    color: var(--color-fg-muted);
+  }
+
+  .footer-col a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s4);
+    justify-content: space-between;
+    padding-top: var(--s5);
+  }
+
+  .footer-fine {
+    font-size: var(--fs-xs);
+  }
+</style>

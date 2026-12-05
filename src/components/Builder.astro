@@ -1,0 +1,235 @@
+---
+---
+
+<section id="monte-o-seu" class="section section--raised" aria-labelledby="monte-title">
+  <div class="shell split">
+    <div class="sticky-col">
+      <p class="eyebrow">Monte o seu</p>
+      <h2 id="monte-title" class="display display-section builder-title">Monte o seu Derrete</h2>
+      <p class="lead">
+        Escolha a base, o sabor, a calda e o granulado. O total aparece na hora —
+        é um exercício de marca, não um pedido de verdade.
+      </p>
+
+      <div class="builder-summary" aria-live="polite">
+        <p class="summary-label">O seu Derrete</p>
+        <p class="summary-lines" id="builder-lines">Casquinha · Menta · Calda de morango · Granulado colorido</p>
+        <p class="summary-total"><span>Total</span> <strong id="builder-total">R$ 12,00</strong></p>
+      </div>
+
+      <button type="button" class="btn builder-order" id="builder-order">Pedir no balcão</button>
+      <p class="builder-note muted" id="builder-note" hidden>
+        Isto é um projeto conceito — não há balcão, pedido ou entrega. O Derrete
+        existe só nesta página, como peça de portfólio.
+      </p>
+    </div>
+
+    <div class="builder-options">
+      <fieldset class="option-group" data-group="base">
+        <legend class="option-title">1 · Base</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="base" value="Casquinha" data-price="12" checked /><span>Casquinha · R$ 12</span></label>
+          <label class="chip"><input type="radio" name="base" value="Pote sundae" data-price="18" /><span>Pote sundae · R$ 18</span></label>
+          <label class="chip"><input type="radio" name="base" value="Milkshake" data-price="16" /><span>Milkshake · R$ 16</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="option-group" data-group="sabor">
+        <legend class="option-title">2 · Sabor</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="sabor" value="Menta" data-price="0" checked /><span>Menta</span></label>
+          <label class="chip"><input type="radio" name="sabor" value="Morango" data-price="0" /><span>Morango</span></label>
+          <label class="chip"><input type="radio" name="sabor" value="Chocolate" data-price="0" /><span>Chocolate</span></label>
+          <label class="chip"><input type="radio" name="sabor" value="Baunilha" data-price="0" /><span>Baunilha</span></label>
+          <label class="chip"><input type="radio" name="sabor" value="Pistache" data-price="2" /><span>Pistache · +R$ 2</span></label>
+          <label class="chip"><input type="radio" name="sabor" value="Limão siciliano" data-price="0" /><span>Limão siciliano</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="option-group" data-group="calda">
+        <legend class="option-title">3 · Calda</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="calda" value="Calda de morango" data-price="0" checked /><span>Morango</span></label>
+          <label class="chip"><input type="radio" name="calda" value="Calda de chocolate" data-price="0" /><span>Chocolate</span></label>
+          <label class="chip"><input type="radio" name="calda" value="Calda de caramelo" data-price="0" /><span>Caramelo</span></label>
+          <label class="chip"><input type="radio" name="calda" value="Sem calda" data-price="0" /><span>Sem calda</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="option-group" data-group="granulado">
+        <legend class="option-title">4 · Granulado</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="granulado" value="Granulado colorido" data-price="0" checked /><span>Colorido</span></label>
+          <label class="chip"><input type="radio" name="granulado" value="Granulado de chocolate" data-price="0" /><span>Chocolate</span></label>
+          <label class="chip"><input type="radio" name="granulado" value="Amendoim torrado" data-price="0" /><span>Amendoim</span></label>
+          <label class="chip"><input type="radio" name="granulado" value="Sem granulado" data-price="0" /><span>Sem granulado</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Live summary + total. No order is ever sent anywhere.
+  const lines = document.getElementById('builder-lines');
+  const totalEl = document.getElementById('builder-total');
+  const orderBtn = document.getElementById('builder-order');
+  const note = document.getElementById('builder-note');
+
+  const fmt = (n) =>
+    n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  function update() {
+    const picks = [];
+    let total = 0;
+    for (const group of ['base', 'sabor', 'calda', 'granulado']) {
+      const checked = document.querySelector(`input[name="${group}"]:checked`);
+      if (!checked) continue;
+      picks.push(checked.value);
+      total += Number(checked.dataset.price || 0);
+    }
+    if (lines) lines.textContent = picks.join(' · ');
+    if (totalEl) totalEl.textContent = fmt(total);
+  }
+
+  document.querySelectorAll('#monte-o-seu input[type="radio"]').forEach((input) => {
+    input.addEventListener('change', update);
+  });
+
+  orderBtn?.addEventListener('click', () => {
+    if (note) note.hidden = false;
+    orderBtn.textContent = 'É só um conceito :)';
+    orderBtn.disabled = true;
+  });
+
+  update();
+</script>
+
+<style>
+  .section--raised {
+    background: var(--color-bg-raised);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .builder-title {
+    margin-block: var(--s4) var(--s5);
+  }
+
+  .builder-summary {
+    margin-top: var(--s6);
+    padding: var(--s5);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 6px;
+    background: var(--color-bg-deep);
+  }
+
+  .summary-label {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-2);
+    margin-bottom: var(--s2);
+  }
+
+  .summary-lines {
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: var(--s4);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--color-line);
+    font-size: var(--fs-sm);
+    color: var(--color-fg-muted);
+  }
+
+  .summary-total strong {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--color-accent);
+  }
+
+  .builder-order {
+    margin-top: var(--s5);
+  }
+
+  .builder-order:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  .builder-note {
+    margin-top: var(--s4);
+    font-size: var(--fs-sm);
+    max-width: 40ch;
+  }
+
+  .builder-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s7);
+  }
+
+  .option-group {
+    border: 0;
+  }
+
+  .option-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin-bottom: var(--s4);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+  }
+
+  .chip {
+    cursor: pointer;
+  }
+
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.625rem 1rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    color: var(--color-fg);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .chip:hover span {
+    border-color: var(--color-accent);
+  }
+
+  .chip input:checked + span {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--pine);
+  }
+
+  .chip input:focus-visible + span {
+    box-shadow: var(--focus-ring);
+  }
+</style>

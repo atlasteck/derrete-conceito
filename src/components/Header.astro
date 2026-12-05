@@ -1,0 +1,90 @@
+---
+---
+
+<header class="site-header">
+  <div class="shell row between gap-5 wrap">
+    <a href="/" class="brand" aria-label="Derrete — página inicial">
+      <img
+        src="/derrete-logo-b-transparente.png"
+        alt=""
+        width="46"
+        height="46"
+        class="brand-mark"
+      />
+      <span class="brand-name">Derrete</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="#passeio" class="nav-link">O passeio</a>
+      <a href="#cardapio" class="nav-link">Cardápio</a>
+      <a href="#monte-o-seu" class="nav-link">Monte o seu</a>
+      <a href="#cardapio" class="btn nav-cta">Ver o cardápio</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding-block: var(--s3);
+    background: color-mix(in srgb, var(--pine) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s3);
+  }
+
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s5);
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-fg-muted);
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-cta {
+    padding: 0.625rem 1.25rem;
+  }
+
+  @media (max-width: 640px) {
+    .site-nav .nav-link {
+      display: none;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+    }
+  }
+</style>

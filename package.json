@@ -1,0 +1,21 @@
+{
+  "name": "derrete",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^5.0.0",
+    "@fontsource-variable/instrument-sans": "^5.0.0",
+    "@types/three": "^0.171.0"
+  }
+}

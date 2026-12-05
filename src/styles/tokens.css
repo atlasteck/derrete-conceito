@@ -1,0 +1,129 @@
+/* ==========================================================================
+   DERRETE — Design Tokens
+   Palette sampled directly from the chosen logo B ("A casquinha")
+   derrete-logo-b.png — mint + strawberry pink on dark green.
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    /* ===== COLOR — sampled from logo B ===== */
+    --pine: #0e1b1b;
+    --pine-deep: #081212;
+    --pine-soft: #142525;
+    --mint: #7fd8b8;
+    --mint-deep: #4fb894;
+    --mint-glow: rgba(127, 216, 184, 0.22);
+    --berry: #f28ba8;
+    --berry-deep: #d96a89;
+    --berry-glow: rgba(242, 139, 168, 0.22);
+    --cream: #fff3d6;
+    --cream-dim: #f2e3bd;
+
+    /* Semantic aliases */
+    --color-bg: var(--pine);
+    --color-bg-deep: var(--pine-deep);
+    --color-bg-raised: var(--pine-soft);
+    --color-fg: var(--cream);
+    --color-fg-muted: #c9d8c9;
+    --color-fg-subtle: #7fa094;
+    --color-accent: var(--mint);
+    --color-accent-2: var(--berry);
+    --color-accent-soft: rgba(127, 216, 184, 0.12);
+    --color-accent-2-soft: rgba(242, 139, 168, 0.12);
+    --color-line: rgba(255, 243, 214, 0.14);
+    --color-line-strong: rgba(255, 243, 214, 0.28);
+
+    /* ===== TYPOGRAPHY — Anton matches the condensed wordmark ===== */
+    --font-display: 'Anton', 'Arial Narrow', sans-serif;
+    --font-body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+
+    --fs-mega: clamp(3.75rem, 13vw, 11rem);
+    --fs-hero: clamp(2.75rem, 8vw, 6.5rem);
+    --fs-section: clamp(2.25rem, 6vw, 4.5rem);
+    --fs-h3: clamp(1.25rem, 2.2vw, 1.6rem);
+    --fs-lead: clamp(1.0625rem, 1.6vw, 1.3125rem);
+    --fs-body: 1rem;
+    --fs-sm: 0.875rem;
+    --fs-xs: 0.75rem;
+
+    --lh-display: 0.86;
+    --lh-heading: 1.05;
+    --lh-body: 1.62;
+    --ls-display: -0.015em;
+    --ls-wide: 0.16em;
+
+    /* ===== SPACING ===== */
+    --s1: 0.25rem;
+    --s2: 0.5rem;
+    --s3: 0.75rem;
+    --s4: 1rem;
+    --s5: 1.5rem;
+    --s6: 2rem;
+    --s7: 3rem;
+    --s8: 4rem;
+    --s9: 6rem;
+    --s10: 8rem;
+    --s11: 11rem;
+
+    /* ===== LAYOUT ===== */
+    --measure: 62ch;
+    --gutter: clamp(1.25rem, 4vw, 4.5rem);
+    --maxw: 1440px;
+
+    /* ===== MOTION ===== */
+    --dur-fast: 140ms;
+    --dur-base: 260ms;
+    --dur-slow: 520ms;
+    --dur-entrance: 900ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+    /* ===== FOCUS ===== */
+    --focus-ring: 0 0 0 2px var(--pine), 0 0 0 4px var(--mint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dur-fast: 0.01ms;
+      --dur-base: 0.01ms;
+      --dur-slow: 0.01ms;
+      --dur-entrance: 0.01ms;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ===== FONT FACES — self-hosted, metric-matched fallbacks ===== */
+@layer fonts {
+  @font-face {
+    font-family: 'Anton';
+    src: url('/fonts/anton-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 100%;
+    ascent-override: 92%;
+    descent-override: 22%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Instrument Sans Variable';
+    src: url('/fonts/instrument-sans-variable.woff2') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 100%;
+    ascent-override: 95%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+  }
+}
